@@ -1,0 +1,12 @@
+- name: Deploy RKE2
+  hosts: all
+  become: yes
+  vars:
+    rke2_ha_mode: true
+    rke2_api_ip : 192.168.122.100
+    rke2_download_kubeconf: true
+    #rke2_ha_mode_keepalived: false
+    rke2_server_node_taints:
+      - 'CriticalAddonsOnly=true:NoExecute'
+  roles:
+    - role: lablabs.rke2

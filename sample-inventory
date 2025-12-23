@@ -1,0 +1,18 @@
+[masters]
+master-01 ansible_host=192.168.122.X rke2_type=server
+master-02 ansible_host=192.168.122.Y rke2_type=server
+master-03 ansible_host=192.168.122.X rke2_type=server
+
+[workers]
+worker-01 ansible_host=192.168.122.X rke2_type=agent
+worker-02 ansible_host=192.168.122.Y rke2_type=agent
+worker-03 ansible_host=192.168.122.Z rke2_type=agent
+
+[k8s_cluster:children]
+masters
+workers
+
+[all:vars]
+ansible_python_interpreter=/usr/bin/python3
+ansible_ssh_private_key_file=/root/.ssh/id_ed25519
+ansible_user=root
